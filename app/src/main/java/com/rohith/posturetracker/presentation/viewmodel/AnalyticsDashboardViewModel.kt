@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import java.time.Duration
 import javax.inject.Inject
 
 /**
@@ -28,8 +27,9 @@ class AnalyticsDashboardViewModel @Inject constructor(
         getMovementInsightsUseCase(),
         detectExerciseUseCase.getSessions()
     ) { insights, sessions ->
-        val sedentaryDuration = Duration.ofMillis(insights.sedentaryDuration)
-        val activeDuration = Duration.ofMillis(insights.activeDuration)
+        val sedentaryMinutes = insights.sedentaryDuration / 60000
+        val activeMinutes = insights.activeDuration / 60000
+        val totalSessionMs = sessions.sumOf { it.duration }
 
         val formScores = sessions.flatMap { it.exercisesPerformed }
             .groupBy { it.type.name }
@@ -40,12 +40,12 @@ class AnalyticsDashboardViewModel @Inject constructor(
         val avgPostureScore = insights.averageQualityScore
 
         AnalyticsData(
-            sessionDuration = Duration.ofMillis(sessions.sumOf { it.duration }),
+            sessionDurationMinutes = totalSessionMs / 60000,
             totalExercises = sessions.sumOf { it.exercisesPerformed.size },
             formScores = formScores,
             averagePostureScore = if (avgPostureScore == 0f) 85f else avgPostureScore,
-            sedentaryTime = sedentaryDuration,
-            activeTime = activeDuration,
+            sedentaryTimeMinutes = sedentaryMinutes,
+            activeTimeMinutes = activeMinutes,
             dailyStats = listOf(
                 DailyStat("Mon", 82f, 20),
                 DailyStat("Tue", 87f, 40),
@@ -63,12 +63,12 @@ class AnalyticsDashboardViewModel @Inject constructor(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = AnalyticsData(
-            sessionDuration = Duration.ZERO,
+            sessionDurationMinutes = 0L,
             totalExercises = 0,
             formScores = emptyMap(),
             averagePostureScore = 85.0f,
-            sedentaryTime = Duration.ZERO,
-            activeTime = Duration.ZERO,
+            sedentaryTimeMinutes = 0L,
+            activeTimeMinutes = 0L,
             dailyStats = emptyList(),
             weeklyTrends = emptyList()
         )

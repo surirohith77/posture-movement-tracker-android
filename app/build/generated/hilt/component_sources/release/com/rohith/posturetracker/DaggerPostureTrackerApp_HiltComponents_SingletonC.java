@@ -410,20 +410,20 @@ public final class DaggerPostureTrackerApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
+      static String com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel = "com.rohith.posturetracker.presentation.viewmodel.AnalyticsDashboardViewModel";
+
       static String com_rohith_posturetracker_presentation_viewmodel_SettingsViewModel = "com.rohith.posturetracker.presentation.viewmodel.SettingsViewModel";
 
       static String com_rohith_posturetracker_presentation_viewmodel_RealTimeAnalysisViewModel = "com.rohith.posturetracker.presentation.viewmodel.RealTimeAnalysisViewModel";
 
-      static String com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel = "com.rohith.posturetracker.presentation.viewmodel.AnalyticsDashboardViewModel";
+      @KeepFieldType
+      AnalyticsDashboardViewModel com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel2;
 
       @KeepFieldType
       SettingsViewModel com_rohith_posturetracker_presentation_viewmodel_SettingsViewModel2;
 
       @KeepFieldType
       RealTimeAnalysisViewModel com_rohith_posturetracker_presentation_viewmodel_RealTimeAnalysisViewModel2;
-
-      @KeepFieldType
-      AnalyticsDashboardViewModel com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel2;
     }
   }
 
@@ -486,17 +486,17 @@ public final class DaggerPostureTrackerApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_rohith_posturetracker_presentation_viewmodel_SettingsViewModel = "com.rohith.posturetracker.presentation.viewmodel.SettingsViewModel";
-
       static String com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel = "com.rohith.posturetracker.presentation.viewmodel.AnalyticsDashboardViewModel";
+
+      static String com_rohith_posturetracker_presentation_viewmodel_SettingsViewModel = "com.rohith.posturetracker.presentation.viewmodel.SettingsViewModel";
 
       static String com_rohith_posturetracker_presentation_viewmodel_RealTimeAnalysisViewModel = "com.rohith.posturetracker.presentation.viewmodel.RealTimeAnalysisViewModel";
 
       @KeepFieldType
-      SettingsViewModel com_rohith_posturetracker_presentation_viewmodel_SettingsViewModel2;
+      AnalyticsDashboardViewModel com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel2;
 
       @KeepFieldType
-      AnalyticsDashboardViewModel com_rohith_posturetracker_presentation_viewmodel_AnalyticsDashboardViewModel2;
+      SettingsViewModel com_rohith_posturetracker_presentation_viewmodel_SettingsViewModel2;
 
       @KeepFieldType
       RealTimeAnalysisViewModel com_rohith_posturetracker_presentation_viewmodel_RealTimeAnalysisViewModel2;

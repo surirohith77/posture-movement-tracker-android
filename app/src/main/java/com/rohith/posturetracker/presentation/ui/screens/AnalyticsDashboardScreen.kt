@@ -98,7 +98,7 @@ fun AnalyticsDashboardScreen(
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text("Sedentary Time", style = MaterialTheme.typography.labelSmall)
                             Text(
-                                text = "${state.sedentaryTime.toMinutes()} mins",
+                                text = "${state.sedentaryTimeMinutes} mins",
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Bold
                             )
@@ -111,7 +111,7 @@ fun AnalyticsDashboardScreen(
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text("Active Time", style = MaterialTheme.typography.labelSmall)
                             Text(
-                                text = "${state.activeTime.toMinutes()} mins",
+                                text = "${state.activeTimeMinutes} mins",
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Bold
                             )
