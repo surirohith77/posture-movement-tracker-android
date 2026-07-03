@@ -1,0 +1,17 @@
+# Built variants and caches
+/build
+/app/build
+.gradle/
+.kotlin/
+.idea/
+
+# Local configuration files
+local.properties
+.DS_Store
+
+# Android Studio and system logs
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/

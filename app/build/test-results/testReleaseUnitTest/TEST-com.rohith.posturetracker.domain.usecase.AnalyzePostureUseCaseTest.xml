@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.rohith.posturetracker.domain.usecase.AnalyzePostureUseCaseTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-07-03T02:33:01" hostname="Rohiths-MacBook-Pro.local" time="0.017">
-  <properties/>
-  <testcase name="invoke should delegate pose to repository and return analysis results" classname="com.rohith.posturetracker.domain.usecase.AnalyzePostureUseCaseTest" time="0.017"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
